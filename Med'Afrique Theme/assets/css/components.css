@@ -1,0 +1,470 @@
+/* ==========================================================================
+   COMPONENTS
+   Reusable, self-contained UI pieces: buttons, badges, feature cards,
+   form controls, accordion. Themed with colors/shadows, usable anywhere.
+   ========================================================================== */
+
+/* Nav link pill */
+.nav-link {
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 6px 14px !important;
+    color: var(--font-primary);
+    transition: var(--transition-smooth);
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--blue-primary) !important;
+    background-color: var(--blue-light);
+}
+
+/* Toggler icon look (Bootstrap's ".navbar-toggler-icon" bg is set via SVG
+   background-image; this restyles the button chrome around it) */
+.navbar-toggler {
+    border: 1px solid var(--blue-light);
+    background-color: var(--blue-soft);
+    line-height: 1;
+}
+
+.navbar-toggler:focus {
+    box-shadow: 0 0 0 3px var(--blue-light);
+    outline: none;
+}
+
+.navbar-toggler-icon {
+    width: 1.3em;
+    height: 1.3em;
+}
+
+/* Mobile dropdown panel once toggled open */
+.navbar-collapse {
+    background-color: #ffffff;
+}
+
+@media (max-width: 991px) {
+    .navbar-collapse.show,
+    .navbar-collapse.collapsing {
+        margin-top: 14px;
+        padding: 16px;
+        border: 1px solid #eef2f6;
+        border-radius: 14px;
+        box-shadow: 0 12px 30px rgba(13, 27, 75, 0.08);
+    }
+
+    .navbar-collapse .navbar-nav {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+    }
+
+    .navbar-collapse .nav-link {
+        padding: 10px 14px !important;
+        border-radius: 10px;
+    }
+}
+
+/* Nav CTA button */
+.nav-cta {
+    background: linear-gradient(135deg, var(--action-primary), #ffa200);
+    color: #000000 !important;
+    font-weight: 700;
+    border-radius: 25px;
+    padding: 10px 22px !important;
+    box-shadow: 0 4px 15px rgba(255, 189, 0, 0.3);
+    transition: var(--transition-smooth);
+}
+
+.nav-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 189, 0, 0.45);
+}
+
+/* Primary / secondary hero buttons */
+.vp {
+    background: var(--blue-primary);
+    color: #ffffff;
+    padding: 12px 24px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: var(--transition-smooth);
+}
+
+.vp:hover {
+    background-color: var(--blue-accent);
+    transform: translateY(-2px);
+    color: #ffffff;
+}
+
+.devis {
+    border: 2px solid var(--blue-primary);
+    color: var(--blue-primary);
+    padding: 11px 24px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: var(--transition-smooth);
+}
+
+.devis:hover {
+    background-color: var(--blue-primary);
+    color: #ffffff !important;
+    transform: translateY(-2px);
+}
+
+/* Form controls (calculator) */
+.form-label-custom {
+    font-weight: 600;
+    color: var(--blue-dark);
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+}
+
+.form-select-custom {
+    border: 2px solid #e2e8f0;
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-weight: 500;
+    color: var(--font-primary);
+    transition: var(--transition-smooth);
+}
+
+.form-select-custom:focus {
+    border-color: var(--blue-primary);
+    box-shadow: none;
+    outline: none;
+}
+
+/* Calculator cost display */
+.cost-label {
+    font-size: 0.9rem;
+    color: #94a3b8;
+}
+
+.cost-value {
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+
+.cost-value.tunisia {
+    color: var(--action-primary);
+}
+
+.savings-highlight {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 14px;
+    padding: 20px;
+    margin-top: 10px;
+    border: 1px dashed rgba(255, 255, 255, 0.2);
+    z-index: 1;
+}
+
+.savings-amount {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #ffffff;
+    line-height: 1.1;
+}
+
+.savings-pct {
+    color: #4ade80;
+    font-weight: 700;
+    font-size: 0.95rem;
+}
+
+/* Feature / fact card */
+.feature-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    transition: var(--transition-smooth);
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(13, 27, 75, 0.06);
+    border-color: var(--blue-light);
+}
+
+/* Badge tag (used on clinic cards) */
+.badge-tag {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #7ec8f8;
+    background: rgba(126, 200, 248, 0.15);
+    padding: 4px 10px;
+    border-radius: 4px;
+    display: inline-block;
+}
+
+/* Card-level link buttons */
+.btn-card {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 6px 16px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    display: inline-block;
+    transition: var(--transition-smooth);
+}
+
+.btn-card:hover {
+    background: #ffffff;
+    color: var(--blue-dark);
+    border-color: #ffffff;
+}
+
+.btn-see-all {
+    display: inline-block;
+    padding: 12px 32px;
+    border: 2px solid var(--blue-primary);
+    border-radius: 999px;
+    color: var(--blue-primary);
+    font-weight: 700;
+    text-decoration: none;
+    transition: var(--transition-smooth);
+}
+
+.btn-see-all:hover {
+    background: var(--blue-primary);
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+/* Step number label */
+.step-number {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #94a3b8;
+    letter-spacing: 0.05em;
+}
+
+/* FAQ accordion */
+.accordion-item {
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 12px !important;
+    overflow: hidden;
+    background: #ffffff;
+}
+
+.accordion-button {
+    font-weight: 600;
+    color: var(--blue-dark);
+    padding: 20px;
+}
+
+.accordion-button:not(.collapsed) {
+    background-color: var(--blue-soft);
+    color: var(--blue-primary);
+}
+
+/* Closing CTA button */
+.last-cta-btn {
+    background: linear-gradient(135deg, var(--action-primary), #ffa200);
+    color: #000000;
+    font-weight: 700;
+    padding: 14px 36px;
+    border-radius: 30px;
+    text-decoration: none;
+    display: inline-block;
+    box-shadow: 0 5px 20px rgba(255, 189, 0, 0.35);
+    transition: var(--transition-smooth);
+}
+
+.last-cta-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(255, 189, 0, 0.5);
+    color: #000000;
+}
+.avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 40px;
+    height: 40px;
+
+    border-radius: 50%;
+
+    background: linear-gradient(
+        135deg,
+        var(--blue-primary),
+        var(--blue-dark)
+    );
+
+    color: #fff;
+
+    font-size: 1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+
+    user-select: none;
+
+    box-shadow: 0 4px 12px rgba(8, 75, 171, 0.25);
+
+    transition: var(--transition-smooth);
+}
+.toc { display: none; }
+@media (min-width: 1080px) { .toc { display: block; } }
+
+.toc-sticky {
+  position: sticky;
+  top: calc(var(--header-height) + 2rem);
+  background: var(--blue-accent);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1.4rem 1.4rem 1.6rem;
+  margin: 10px;
+}
+.toc-title {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text-muted);
+  margin-bottom: 0.9rem;
+}
+.toc ol { list-style: none; counter-reset: toc; display: flex; flex-direction: column; gap: 0.15rem; margin-bottom: 1.3rem; }
+.toc li { counter-increment: toc; }
+.toc a {
+  display: flex;
+  gap: 0.6em;
+  align-items: baseline;
+  font-size: var(--step--1);
+  color: var(--color-text-muted);
+  padding: 0.45em 0.3em;
+  border-radius: 6px;
+  transition: background-color 0.15s ease, color 0.15s ease;
+  text-decoration: none;
+}
+.toc a::before {
+  content: counter(toc, decimal-leading-zero);
+  font-family: var(--font-mono);
+  font-size: 0.75em;
+  color: var(--color-gold-dark);
+}
+.toc a:hover, .toc a.is-active { background: var(--blue-soft); color: var(--color-navy-dark); }
+.toc-cta { font-size: 0.82rem; padding: 0.75em 1em;background-color: var(--action-primary);color:black!important; }
+.navbar-nav .menu-item a {
+  color: #333333;
+  font-weight: 500;
+  text-decoration: none;
+  padding: 0.5rem 1rem;
+  transition: color 0.2s ease-in-out;
+}
+
+.navbar-nav .menu-item a:hover,
+.navbar-nav .menu-item.current-menu-item a {
+  color: #0d6efd; /* Your brand color */
+}
+h2{
+    font-family: "Open Sans", sans-serif !important;
+    font-size: 18px;
+    text-transform: uppercase;
+    font-weight: 900;
+    padding-top: 30px;
+    padding-bottom: 30px;
+    color: #0951B9;
+
+}
+.medical-section{
+    padding:80px 20px;
+    background:#fff;
+}
+
+.medical-section .container{
+    max-width:1100px;
+    margin:auto;
+}
+
+.medical-section h2{
+    font-size:42px;
+    color:#16375B;
+    margin-bottom:30px;
+}
+
+.medical-section p{
+    color:#555;
+    line-height:1.8;
+    font-size:17px;
+}
+
+.medical-block{
+    margin-top:50px;
+}
+
+.medical-block h3{
+    font-size:30px;
+    color:#16375B;
+    margin-bottom:15px;
+}
+
+.medical-block h4{
+    color:#0D6EFD;
+    margin-top:30px;
+    margin-bottom:12px;
+    font-size:22px;
+}
+.parallax-section{
+    position:relative;
+    height:600px;
+    overflow:hidden;
+}
+
+.parallax-bg{
+    position:absolute;
+    top:-20%;
+    left:0;
+    width:100%;
+    height:140%;
+    background-size:cover;
+    background-position:center;
+    will-change:transform;
+}
+
+.overlay{
+    position:absolute;
+    inset:0;
+    background:rgba(0, 71, 153, 0.55);
+}
+
+.parallax-section .container{
+    position:relative;
+    z-index: 2;
+    height:100%;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:#fff;
+}
+.parallax-section{
+    background-image:url("../images/sidibou.webp");
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    background-attachment:fixed;
+}
+.tunisie-title{
+    color:#fff;
+    font-family:'Raleway', sans-serif;
+    font-size:48px;
+    font-weight:700;
+    text-transform:uppercase;
+    text-align:center;
+    margin:0 0 25px;
+    padding-bottom:20px;
+    border-bottom:1px solid rgba(255,255,255,.3);
+}
+.tunisie-para{
+    color: rgb(255, 255, 255);
+    font-size: 30px;
+    text-align: center;
+}

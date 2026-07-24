@@ -1,0 +1,146 @@
+/* ==========================================================================
+   SECTIONS
+   Page-region specific theming that isn't reused elsewhere: hero copy,
+   accreditation banner, calculator panel colors, clinic/step sections,
+   footer.
+   ========================================================================== */
+
+/* Hero copy */
+.hero .text-black-50 {
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+/* Accreditation logo banner */
+.accreditations-banner {
+    background-color: var(--blue-soft);
+    border-top: 1px solid #e2e8f0;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 25px 0;
+}
+
+.accreditation-item {
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #64748b;
+}
+
+/* Calculator engine theming */
+.calc-box {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 15px 45px rgba(13, 27, 75, 0.05);
+}
+
+.calc-display-side {
+    background: var(--blue-dark);
+    color: #ffffff;
+}
+
+.calc-display-side::before {
+    background: rgba(8, 75, 171, 0.15);
+}
+
+.icon-wrapper {
+    background-color: var(--blue-soft);
+}
+
+/* Section heading block */
+.section-eyebrow {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--blue-accent);
+    margin-bottom: 8px;
+}
+
+.section-title {
+    font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+    font-weight: 800;
+    color: var(--blue-dark);
+}
+
+.section-title span {
+    color: var(--blue-primary);
+}
+
+.section-divider {
+    background: linear-gradient(90deg, var(--blue-primary), #4a90d9);
+}
+
+/* Clinic & specialty cards */
+.clinic-card {
+    box-shadow: 0 10px 30px rgba(13, 27, 75, 0.05);
+    background-color: #000000;
+}
+
+.clinic-card:hover {
+    transform: translateY(-8px) scale(1.01);
+    box-shadow: 0 20px 40px rgba(13, 27, 75, 0.12);
+}
+
+.clinic-card img {
+    filter: brightness(0.8);
+}
+
+.clinic-card:hover img {
+    transform: scale(1.06);
+    filter: brightness(0.6);
+}
+
+.clinic-card::after {
+    background: linear-gradient(to bottom, transparent 35%, rgba(0, 0, 0, 0.9));
+}
+
+.clinic-card-body {
+    color: #ffffff;
+}
+
+.clinic-card h3 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin: 8px 0 14px;
+}
+
+/* Step process cards */
+.step-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+}
+
+.step-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--blue-light);
+    box-shadow: 0 15px 35px rgba(8, 75, 171, 0.05);
+}
+
+.step-card .icon {
+    background: var(--blue-primary);
+    color: #ffffff;
+}
+
+/* Closing CTA */
+.last-cta {
+    background: #ffffff;
+    border: 2px solid var(--blue-primary);
+}
+
+.last-cta::before {
+    background: var(--blue-soft);
+}
+
+/* Footer */
+footer {
+    background-color: var(--blue-dark);
+}
+
+footer a {
+    transition: var(--transition-smooth);
+}
+
+footer a:hover {
+    color: var(--action-primary) !important;
+}

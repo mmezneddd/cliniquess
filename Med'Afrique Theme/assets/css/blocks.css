@@ -1,0 +1,168 @@
+/* ==========================================================================
+   BLOCKS
+   Bridges native Gutenberg block markup (which the block editor now
+   controls) onto the theme's existing look. Nothing here changes the design;
+   it just re-targets a few selectors because block markup differs slightly
+   from the old hardcoded HTML (e.g. custom classes land on a wrapper <div>
+   instead of directly on the <a>).
+   ========================================================================== */
+
+/* Section wrapper reset: WP's Group block adds default margins we don't want
+   fighting our existing section padding rules. */
+.wp-block-group,
+.wp-block-columns {
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+.wp-block-image {
+    margin: 0;
+}
+
+/* --- Button variants ---------------------------------------------------
+   Core/button puts the custom CSS class on the outer .wp-block-button
+   wrapper, not on the <a> itself, so we re-point each existing button
+   style at the link inside it. */
+.wp-block-button.vp > .wp-block-button__link,
+.wp-block-button.devis > .wp-block-button__link,
+.wp-block-button.nav-cta > .wp-block-button__link,
+.wp-block-button.last-cta-btn > .wp-block-button__link,
+.wp-block-button.btn-card > .wp-block-button__link,
+.wp-block-button.btn-see-all > .wp-block-button__link {
+    border-radius: inherit;
+}
+
+.wp-block-button.vp > .wp-block-button__link {
+    background: var(--blue-primary);
+    color: #ffffff;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: var(--transition-smooth);
+}
+.wp-block-button.vp > .wp-block-button__link:hover {
+    background-color: var(--blue-accent);
+    transform: translateY(-2px);
+    color: #ffffff;
+}
+
+.wp-block-button.devis > .wp-block-button__link {
+    background: transparent;
+    border: 2px solid var(--blue-primary);
+    color: var(--blue-primary);
+    padding: 11px 24px;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: var(--transition-smooth);
+}
+.wp-block-button.devis > .wp-block-button__link:hover {
+    background-color: var(--blue-primary);
+    color: #ffffff !important;
+    transform: translateY(-2px);
+}
+
+.wp-block-button.nav-cta > .wp-block-button__link {
+    background: linear-gradient(135deg, var(--action-primary), #ffa200);
+    color: #000000 !important;
+    font-weight: 700;
+    border-radius: 25px;
+    padding: 10px 22px;
+    box-shadow: 0 4px 15px rgba(255, 189, 0, 0.3);
+    transition: var(--transition-smooth);
+}
+.wp-block-button.nav-cta > .wp-block-button__link:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 189, 0, 0.45);
+}
+
+.wp-block-button.last-cta-btn > .wp-block-button__link {
+    background: linear-gradient(135deg, var(--action-primary), #ffa200);
+    color: #000000;
+    font-weight: 700;
+    padding: 14px 36px;
+    border-radius: 30px;
+    text-transform: uppercase;
+    box-shadow: 0 5px 20px rgba(255, 189, 0, 0.35);
+    transition: var(--transition-smooth);
+}
+.wp-block-button.last-cta-btn > .wp-block-button__link:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(255, 189, 0, 0.5);
+    color: #000000;
+}
+
+.wp-block-button.btn-card > .wp-block-button__link {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #ffffff;
+    padding: 6px 16px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    transition: var(--transition-smooth);
+}
+.wp-block-button.btn-card > .wp-block-button__link:hover {
+    background: #ffffff;
+    color: var(--blue-dark);
+    border-color: #ffffff;
+}
+
+.wp-block-button.btn-see-all > .wp-block-button__link {
+    padding: 12px 32px;
+    border: 2px solid var(--blue-primary);
+    border-radius: 999px;
+    color: var(--blue-primary);
+    font-weight: 700;
+    background: transparent;
+    transition: var(--transition-smooth);
+}
+.wp-block-button.btn-see-all > .wp-block-button__link:hover {
+    background: var(--blue-primary);
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+/* --- FAQ accordion, native version ---------------------------------------
+   The FAQ now uses WordPress's built-in "Details" block instead of Bootstrap's
+   JS accordion. Same look, no JavaScript required. */
+.faq-section .wp-block-details {
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #ffffff;
+    margin-bottom: 12px;
+    padding: 0;
+}
+
+.faq-section .wp-block-details summary {
+    font-weight: 600;
+    color: var(--blue-dark);
+    padding: 20px;
+    cursor: pointer;
+    list-style: none;
+}
+
+.faq-section .wp-block-details summary::-webkit-details-marker {
+    display: none;
+}
+
+.faq-section .wp-block-details summary::after {
+    content: '+';
+    float: right;
+    font-weight: 700;
+    color: var(--blue-primary);
+}
+
+.faq-section .wp-block-details[open] summary {
+    background-color: var(--blue-soft);
+    color: var(--blue-primary);
+}
+
+.faq-section .wp-block-details[open] summary::after {
+    content: '\2212'; /* minus sign */
+}
+
+.faq-section .wp-block-details > :not(summary) {
+    padding: 0 20px 20px;
+    color: #64748b;
+    font-size: 0.9rem;
+}
